@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terminal-bg: #041311;
+  --color-terminal-panel: #061b18;
+  --color-terminal-panel-alt: #082420;
+  --color-terminal-border: #1ef28a;
+  --color-terminal-border-dim: #0f5c3a;
+  --color-terminal-text: #7cf5d5;
+  --color-terminal-text-bright: #c5fff0;
+  --color-terminal-text-dim: #3d9981;
+  --color-terminal-alert: #ff7a1a;
+  --color-terminal-amber: #f5b041;
+  --color-terminal-blue: #38bdf8;
+  --color-terminal-magenta: #e879f9;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background-color: #041311;
+  color: #7cf5d5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #041311;
+}
+
+/* Faint CRT Scanlines overlay */
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(4, 19, 17, 0.28) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  pointer-events: none;
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(4, 19, 17, 0) 58%,
+    rgba(1, 8, 7, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+/* Double-line retro sci-fi terminal panel border */
+.terminal-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(7, 29, 25, 0.94) 0%, rgba(4, 19, 17, 0.96) 100%);
+  border: 1px solid #1ef28a;
+  box-shadow:
+    inset 0 0 0 2px #041311,
+    inset 0 0 0 3px rgba(30, 242, 138, 0.42),
+    0 0 12px rgba(30, 242, 138, 0.14);
+}
+
+.terminal-panel-dim {
+  position: relative;
+  background: linear-gradient(180deg, rgba(7, 27, 23, 0.9) 0%, rgba(4, 19, 17, 0.95) 100%);
+  border: 1px solid rgba(30, 242, 138, 0.55);
+  box-shadow:
+    inset 0 0 0 2px #041311,
+    inset 0 0 0 3px rgba(30, 242, 138, 0.2);
+}
+
+.terminal-panel-alert {
+  position: relative;
+  background: linear-gradient(180deg, rgba(35, 19, 8, 0.92) 0%, rgba(16, 12, 8, 0.96) 100%);
+  border: 1px solid #ff7a1a;
+  box-shadow:
+    inset 0 0 0 2px #041311,
+    inset 0 0 0 3px rgba(255, 122, 26, 0.45),
+    0 0 14px rgba(255, 122, 26, 0.22);
+}
+
+.terminal-card {
+  background: rgba(6, 26, 23, 0.88);
+  border: 1px solid rgba(30, 242, 138, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(4, 19, 17, 0.8);
+}
+
+.terminal-card-accent {
+  background: rgba(9, 36, 31, 0.92);
+  border: 1px solid #1ef28a;
+  box-shadow: 0 0 10px rgba(30, 242, 138, 0.14);
+}
+
+.terminal-glow {
+  text-shadow: 0 0 8px rgba(30, 242, 138, 0.55);
+}
+
+.terminal-glow-mint {
+  text-shadow: 0 0 6px rgba(124, 245, 213, 0.4);
+}
+
+.terminal-glow-alert {
+  text-shadow: 0 0 8px rgba(255, 122, 26, 0.65);
+}
+
+.terminal-btn {
+  border: 1px solid rgba(30, 242, 138, 0.65);
+  background: rgba(11, 44, 37, 0.72);
+  color: #7cf5d5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 140ms ease;
+  cursor: pointer;
+}
+
+.terminal-btn:hover {
+  border-color: #1ef28a;
+  background: rgba(30, 242, 138, 0.18);
+  color: #c5fff0;
+  box-shadow: 0 0 10px rgba(30, 242, 138, 0.28);
+}
+
+.terminal-btn-active {
+  border-color: #1ef28a;
+  background: rgba(30, 242, 138, 0.22);
+  color: #c5fff0;
+  box-shadow: 0 0 12px rgba(30, 242, 138, 0.35);
+}
+
+.terminal-btn-alert {
+  border: 1px solid #ff7a1a;
+  background: rgba(255, 122, 26, 0.14);
+  color: #ffb075;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 140ms ease;
+  cursor: pointer;
+}
+
+.terminal-btn-alert:hover {
+  background: rgba(255, 122, 26, 0.28);
+  color: #ffe2cc;
+  box-shadow: 0 0 12px rgba(255, 122, 26, 0.38);
+}
+
+.terminal-input {
+  background: rgba(3, 14, 12, 0.95);
+  border: 1px solid rgba(30, 242, 138, 0.45);
+  color: #c5fff0;
+  outline: none;
+}
+
+.terminal-input:focus {
+  border-color: #1ef28a;
+  box-shadow: 0 0 8px rgba(30, 242, 138, 0.25);
+}
+
+/* Custom sleek terminal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #03100e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 242, 138, 0.38);
+  border: 1px solid #041311;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 242, 138, 0.68);
+}
+
+@keyframes pulseAlert {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 122, 26, 0.8));
+  }
+  50% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 2px rgba(255, 122, 26, 0.3));
+  }
+}
+
+.animate-pulse-alert {
+  animation: pulseAlert 1.3s ease-in-out infinite;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.wireframe-scan {
+  animation: scanSweep 4s linear infinite;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spinSlow 24s linear infinite;
+  transform-origin: center;
+}
